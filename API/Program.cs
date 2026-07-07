@@ -13,6 +13,9 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddScoped<IProductRepository, ProductRepository>(); // scoped to the lifetime of a request, meaning a new instance will be created for each HTTP request and shared within that request.
 
+builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>)); // This line of code registers a generic repository interface and its implementation with the dependency injection container. The AddScoped method is used to specify that the lifetime of the service is scoped to the lifetime of a request. The typeof(IGenericRepository<>) specifies the generic interface type, and typeof(GenericRepository<>) specifies the corresponding implementation type. This allows the application to resolve instances of IGenericRepository<T> for any entity type T, and the GenericRepository<T> implementation will be used to handle data access operations for that entity type.
+//builder.Services.AddScoped(typeof(GenericRepository<>), typeof(GenericRepository<>));
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
